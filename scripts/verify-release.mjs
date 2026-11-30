@@ -138,7 +138,7 @@ for (const relative of RELEASE_ARCHIVE_FILES) assert.ok(VERCEL_SOURCE_FILES.incl
 const releaseManifest = json(`public/downloads/v${ACTIVE_RELEASE_VERSION}.json`);
 assert.equal(releaseManifest.schemaVersion, "nymrel.agent.release/v1");
 assert.equal(releaseManifest.version, packageJson.version);
-assert.equal(releaseManifest.releaseSourceCommit, "601e6d129d4fb3f2cd8b983f14809ed9a8cdb400");
+assert.equal(releaseManifest.releaseSourceCommit, "91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a");
 assert.equal(releaseManifest.license, packageJson.license);
 for (const [kind, filename] of [
   ["package", `nymrel-agent-${ACTIVE_RELEASE_VERSION}.tgz`],
@@ -250,7 +250,10 @@ assert.match(read(".gitattributes"), /^public\/downloads\/ export-ignore\r?$/m, 
 
 const sourceArchive = path.join(root, "public", "downloads", `nymrel-agent-v${ACTIVE_RELEASE_VERSION}-source.tar.gz`);
 const archiveRoot = `nymrel-agent-${ACTIVE_RELEASE_VERSION}/`;
-const sourceCommitArchive = execFileSync("git", ["-c", "core.autocrlf=false", "archive", "--format=tar.gz", `--prefix=${archiveRoot}`, releaseManifest.releaseSourceCommit], { cwd: root });
+const sourceCommitArchive = execFileSync("git", ["-c", "core.autocrlf=false", "archive", "--format=tar.gz", `--prefix=${archiveRoot}`, releaseManifest.releaseSourceCommit], {
+  cwd: root,
+  maxBuffer: releaseManifest.source.bytes + 1024 * 1024,
+});
 assert.equal(
   createHash("sha256").update(sourceCommitArchive).digest("hex"),
   createHash("sha256").update(readFileSync(sourceArchive)).digest("hex"),
@@ -325,7 +328,10 @@ for (const publicDocument of [indexHtml, docsHtml, llmsText]) {
 const publicLaunchDocuments = `${indexHtml}\n${docsHtml}\n${llmsText}`;
 assert.ok(docsHtml.includes("https://github.com/nymrel/nymrel-agent/releases/tag/v0.5.0"), "public docs must identify the exact candidate GitHub Release target");
 assert.ok(docsHtml.includes("Verify downloaded assets against the manifest."), "public docs must require exact artifact-integrity checks");
-assert.ok(docsHtml.includes("GitHub Release publication and production promotion remain pending"), "candidate docs must not fabricate release or deployment acceptance");
+assert.ok(docsHtml.includes("npm publication remains a separate gate"), "public docs must preserve the npm publication boundary");
+assert.ok(docsHtml.includes("GitHub release target:"), "public docs must identify the release target without implying publication");
+assert.doesNotMatch(docsHtml, /Pending GitHub release:/i, "public docs must not use a stale release-status label");
+assert.ok(docsHtml.includes("The hosted service reports its actual active version and source identity"), "public docs must refer to runtime identity");
 for (const filename of ["nymrel-agent-0.5.0.tgz", "nymrel-agent-v0.5.0-source.tar.gz", "v0.5.0.json"]) {
   assert.ok(publicLaunchDocuments.includes(`/downloads/${filename}`), `public launch documents omit active artifact ${filename}`);
 }
@@ -484,8 +490,8 @@ for (const requiredLaunchHold of [
   "releaseSourceCommit",
   "deploymentSourceCommit",
   "version `0.5.0`",
-  "Local candidate only; independent source/carrier acceptance, GitHub Release publication, staging, and production promotion are pending.",
-  "601e6d129d4fb3f2cd8b983f14809ed9a8cdb400",
+  "Source acceptance was recorded on 2026-11-30; carrier acceptance, GitHub Release publication, staging, and production promotion were pending at that time.",
+  "91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a",
   "| GET | `/v1` | 200 JSON; unchanged contract `nymrel.agent.route/v1`",
   "| GET | `/v2` | 200 JSON; contract `nymrel.agent.route/v2`",
   "| GET | `/v2/openapi.json` | 200 JSON; OpenAPI `3.1.0` |",

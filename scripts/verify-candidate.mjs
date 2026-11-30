@@ -39,4 +39,5 @@ for (const relative of ["README.md", "docs/JOB_MODE.md", "public/index.html", "p
   assert.match(source, /local/i, `${relative} must state the local boundary`);
   assert.match(source, /no hosted endpoint|hosted API remains metadata-only|metadata-only|There is no hosted|does not execute model calls|do not execute, schedule, or persist/i, `${relative} must not imply hosted lifecycle execution`);
 }
+assert.match(read(".vercelignore"), /^src\/router-entry\.ts$/m, "the browser router entry must be excluded from Vercel uploads");
 process.stdout.write("candidate-verification: pass (local lifecycle boundary, package, fixtures, proof, and hosted exclusion)\n");

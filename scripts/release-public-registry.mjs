@@ -31,6 +31,8 @@ export const RELEASE_ARCHIVE_FILES = Object.freeze([
 export const ACTIVE_RELEASE_FILES = Object.freeze(releaseArtifacts(ACTIVE_RELEASE_VERSION));
 
 export const VERCEL_SOURCE_FILES = Object.freeze([
+  ".node-version",
+  ".npmrc",
   ".vercelignore",
   "homepage.json",
   "package-lock.json",

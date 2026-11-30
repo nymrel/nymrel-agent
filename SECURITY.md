@@ -2,7 +2,7 @@
 
 ## Supported version
 
-Security fixes are applied to the latest released minor version. v0.4 is the current supported line.
+Security fixes are applied to the latest released minor version.
 
 ## Report privately
 

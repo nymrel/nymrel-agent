@@ -80,7 +80,7 @@ function verify(inventory: InventoryNode[]) {
 test("Vercel source verifier accepts only the exact file and byte allowlist", () => {
   const result = verify(exactInventory());
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /pass \(63 exact files\)/);
+  assert.match(result.stdout, /pass \(65 exact files\)/);
 });
 
 test("Vercel source verifier rejects every unsupported provider node type", () => {

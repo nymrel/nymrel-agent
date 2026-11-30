@@ -87,9 +87,7 @@ real workflow.
 
 ## Inspect a local plan
 
-The following CLI view is an **unreleased source addition** after the committed
-0.5.0 candidate tarball. Use a tarball built from the current reviewed source;
-the earlier versioned download does not contain `--format summary`.
+The local CLI summary view is included in version 0.5.0.
 
 From the separate application directory after installing that local tarball:
 
@@ -171,8 +169,8 @@ application.
 
 ## Local graphical workbench
 
-The local workbench is an **unreleased source/dev example**, absent from the
-existing 0.5.0 candidate archives. It adds an original Nymrel interface around
+The local workbench is a source/dev example included in version 0.5.0. It adds
+an original Nymrel interface around
 the existing router, not a second selection algorithm or hosted gateway. Run it
 from the current reviewed source checkout after its origin/toolchain checks:
 

@@ -1,16 +1,16 @@
 {
   "schemaVersion": "nymrel.agent.release/v1",
   "version": "0.5.0",
-  "releaseSourceCommit": "601e6d129d4fb3f2cd8b983f14809ed9a8cdb400",
+  "releaseSourceCommit": "91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a",
   "license": "MIT",
   "package": {
     "url": "https://nymrel-agent.vercel.app/downloads/nymrel-agent-0.5.0.tgz",
-    "bytes": 71031,
-    "sha256": "5a79edf4f220ac6baee1328f4c43cc120905163885229679a99c812c3802b34c"
+    "bytes": 85399,
+    "sha256": "cf815a7981c67e5ea46f9832fb6dd39c42b078190233f015fc6e617e320245fd"
   },
   "source": {
     "url": "https://nymrel-agent.vercel.app/downloads/nymrel-agent-v0.5.0-source.tar.gz",
-    "bytes": 219868,
-    "sha256": "6ddbf4b1c4bfe7ac0add799439ecff77d4886487a9d1b86d7392068af5ffa7c8"
+    "bytes": 1241039,
+    "sha256": "6a8fd8d98f1093801fc760ef377a9041e6f3bde5524890970e3573949e53446f"
   }
 }
