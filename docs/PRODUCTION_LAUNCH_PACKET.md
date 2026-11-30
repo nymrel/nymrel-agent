@@ -13,15 +13,15 @@ Source branch: `codex/router-v050-release-prep-20261108` (local candidate only)
 ## v0.5.0 local candidate preparation — 2026-11-08
 
 
-- Candidate version `0.5.0`; release source: `91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a`. This source includes the reviewed router subpath merged in PR #15, the minor feature version, public request/profile/result types, and Node orchestrator/browser module-worker installation guidance. The v1/v2 routing contracts and canonical routing algorithm are unchanged.
+- Candidate version `0.5.0`; release source: `91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a`. This source includes the reviewed router subpath merged in PR #15, the minor feature version, public request/profile/result types, Node orchestrator/browser module-worker installation guidance, the local CLI summary and the local graphical workbench. The v1/v2 routing contracts and canonical routing algorithm are unchanged.
 - Package `nymrel-agent-0.5.0.tgz`: 85,399 bytes; SHA-256 `cf815a7981c67e5ea46f9832fb6dd39c42b078190233f015fc6e617e320245fd`.
 - Source `nymrel-agent-v0.5.0-source.tar.gz`: 1,241,039 bytes; SHA-256 `6a8fd8d98f1093801fc760ef377a9041e6f3bde5524890970e3573949e53446f`. This is the canonical LF Git archive of the exact source commit; hosted downloads are excluded.
 - Manifest `v0.5.0.json`: 572 bytes; SHA-256 `00364a5583210accc83281a3f113877e51c58f0f713ab4a52bd8d53bb5772ab6`.
 - The complete v0.4.1 package/source/manifest triplet remains byte-for-byte unchanged, is retained in the source inventory, and is pinned by the release verifier. All earlier release artifacts remain unchanged too.
-- Source gates passed on Node 24.19.0/npm 11.19.1: strict typechecks, 111 tests, candidate validation, installed Node routing cases, WebWorker declarations without Node ambient types, pure browser bundle/worker-context checks, native Chromium 151 module-worker checks, and package lifecycle dry-run. These are synthetic installed consumers; independent external adoption is not measured.
+- On 2026-11-30 the candidate carrier passed Node 24.20.0/npm 11.19.1 verification, including 123 tests, typechecks, package checks, installed Node and worker consumers, and a Cloudflare dry run. These checks use synthetic consumers.
 - The default native browser gate verifies the canonical versioned artifact byte-for-byte. The explicit `--candidate` option labels unarchived source checks separately. Installing the package retains its declared dependencies even when importing only the pure routing subpath.
-- The documented source-checkout recipe passed in a separate clean checkout of the exact release source. An extracted source archive also rebuilds the package byte-for-byte with the locked toolchain and normal package lifecycle; archive extraction excludes the downloads required by deployment-inventory tests, so those tests run from the canonical Git checkout.
-- Local carrier gates passed: strict typechecks, 111 tests, release/candidate verifiers, canonical installed Node/worker-types/browser-bundle/CLI/MCP consumers, dependency audit with zero vulnerabilities, and Cloudflare deployment dry-run only. Independent review of the replacement source is pending. Independent execution against the final carrier, hosted CI, release publication, staging and production promotion remain pending. A source or artifact candidate does not prove a hosted version upgrade; the deployed service reports its own source and version.
+- The source archive reproduces the LF Git archive of the recorded release source. The canonical package passed a Windows installed-consumer and native Chromium module-worker check; the source archive excludes hosted downloads.
+- Independent source review accepted replacement source 91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a after the preceding source review findings were addressed. The carrier passed local verification and the Linux/Windows Node 22/24 CI matrix. Independent carrier review, GitHub Release publication, staging and production promotion are pending.
 - No GitHub Release, tag, npm publication, deployment, promotion, alias, credentials, billing, account, DNS or customer-data change is claimed by this preparation. npm authentication/trusted-publisher configuration remains separately held.
 
 ## v0.4.1 local candidate preparation — 2026-11-08
@@ -235,7 +235,7 @@ Every registered dynamic route is checked against the production alias:
 
 | Method | Path | Expected proof |
 | --- | --- | --- |
-| GET | `/healthz` | 200 JSON; version `0.3.1`; `sourceCommit` equals the accepted `deploymentSourceCommit` |
+| GET | `/healthz` | 200 JSON; version `0.5.0`; `sourceCommit` equals the accepted `deploymentSourceCommit` |
 | GET | `/readyz` | 200 JSON; routing enabled; source SHA bound; WAF `platform_ready`; scope `deployment` |
 | GET | `/v1` | 200 JSON; unchanged contract `nymrel.agent.route/v1`; route and OpenAPI links |
 | GET | `/v1/openapi.json` | 200 JSON; OpenAPI `3.1.0` |
@@ -256,15 +256,15 @@ Negative checks cover malformed `Content-Length`, invalid JSON, unknown prompt f
 
 Source and install checks:
 
-- `releaseSourceCommit` must equal `efcc9482ed0a7add39e2f7946564d5aa1f9d57f0`, the v0.3.1 package and source release. The public Vercel release manifest must bind that commit to the canonical package (54,227 bytes, SHA-256 `974b6b27036c09d680405100fdd1d2a8e4a93b507f4627e8108e2de2f2be4332`), source archive (182,934 bytes, SHA-256 `fad20538ef62ab42196bd78ced700e6752573a7e5b987e97f5e71a4f27274fc7`), and manifest (571 bytes, SHA-256 `b2b18236dc87bfeb10e7484c6ab2837b960a0c38a0696d5505367f2917b87003`). The public GitHub tag must peel to the same source, and all three downloaded GitHub release assets must match the manifest or their recorded exact bytes. No source-immutability badge is claimed unless the provider reports one.
-- `deploymentSourceCommit` identifies the accepted hosting carrier. The v0.3.1 source archive contains the product, hosted activation source, and release tooling from `releaseSourceCommit`, while the committed export boundary excludes `public/downloads/` and prevents recursive archive inclusion. The later carrier adds the generated v0.3.1 artifacts and switches customer-facing download pointers without changing the accepted v1 or v2 route contracts. At deployment time, provider metadata, authenticated remote `main`, clean local `HEAD`, the uploaded-source inventory, `/healthz`, and `/readyz` must all bind the exact carrier commit rather than implying that `releaseSourceCommit` reproduces the live hosting surface byte-for-byte.
+- `releaseSourceCommit` must equal `91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a`. The public manifest must bind it to the package (85,399 bytes, SHA-256 `cf815a7981c67e5ea46f9832fb6dd39c42b078190233f015fc6e617e320245fd`), source archive (1,241,039 bytes, SHA-256 `6a8fd8d98f1093801fc760ef377a9041e6f3bde5524890970e3573949e53446f`), and manifest (572 bytes, SHA-256 `00364a5583210accc83281a3f113877e51c58f0f713ab4a52bd8d53bb5772ab6`). The public GitHub tag must peel to the same source, and all three downloaded release assets must match their recorded bytes.
+- `deploymentSourceCommit` identifies the accepted hosting carrier. The v0.5.0 source archive contains the product and release tooling while excluding `public/downloads/` to prevent recursive archive inclusion. The later carrier adds the generated v0.5.0 artifacts. Provider metadata, authenticated remote `main`, clean local `HEAD`, uploaded-source inventory, `/healthz`, and `/readyz` must all bind the exact carrier commit.
 - Vercel inspection identifies the exact organization, project, deployment, source mode, and `deploymentSourceCommit`. `provider_git` requires the connected repository and provider `gitSource`; `verified_cli_bundle` requires authenticated remote `main`, local `HEAD`, provider metadata, runtime probes, and the accepted hosting commit to agree, plus an exact allowlist and SHA-1 proof for every uploaded source file.
 - An unauthenticated download and install from the Vercel-hosted package passes the public quickstart; the Vercel-hosted source archive expands to the recorded release source.
 - The release tarball SHA-256 is recorded and its installed CLI and MCP bins pass the Windows packed-install gate. The public repository carries the pinned Linux/Windows GitHub Actions workflow, but no public CI proof is claimed while the provider-level Actions gate remains closed.
 
 ## v0.3.1 production receipt — 2026-08-28
 
-Status: **live and current** at `https://nymrel-agent.vercel.app`.
+Status at the time of this 2026-08-28 receipt: **live** at `https://nymrel-agent.vercel.app`.
 
 - Release source: `efcc9482ed0a7add39e2f7946564d5aa1f9d57f0`; annotated tag `v0.3.1` peels to that commit.
 - Deployment carrier: `b0ad954a8b31570da3a860f5a1ca615c86f70402`; authenticated `origin/main` and the clean deployment checkout equaled that carrier at deployment time.
