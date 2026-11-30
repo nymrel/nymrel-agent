@@ -99,7 +99,7 @@
   "devDependencies": {
     "@types/node": "24.19.4",
     "typescript": "7.0.2",
-    "wrangler": "4.168.0"
+    "wrangler": "4.169.0"
   },
   "publishConfig": {
     "access": "public",
