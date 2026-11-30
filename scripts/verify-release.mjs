@@ -487,7 +487,7 @@ for (const requiredLaunchHold of [
   "releaseSourceCommit",
   "deploymentSourceCommit",
   "version `0.5.0`",
-  "Local candidate only; independent source/carrier acceptance, GitHub Release publication, staging, and production promotion are pending.",
+  "Source acceptance was recorded on 2026-11-30; carrier acceptance, GitHub Release publication, staging, and production promotion were pending at that time.",
   "91fd1b8b55ccd64b2a67fd5eb2eb025a22f2048a",
   "| GET | `/v1` | 200 JSON; unchanged contract `nymrel.agent.route/v1`",
   "| GET | `/v2` | 200 JSON; contract `nymrel.agent.route/v2`",
