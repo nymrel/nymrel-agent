@@ -328,7 +328,7 @@ for (const publicDocument of [indexHtml, docsHtml, llmsText]) {
 const publicLaunchDocuments = `${indexHtml}\n${docsHtml}\n${llmsText}`;
 assert.ok(docsHtml.includes("https://github.com/nymrel/nymrel-agent/releases/tag/v0.5.0"), "public docs must identify the exact candidate GitHub Release target");
 assert.ok(docsHtml.includes("Verify downloaded assets against the manifest."), "public docs must require exact artifact-integrity checks");
-assert.ok(docsHtml.includes("GitHub Release publication and production promotion remain pending"), "candidate docs must not fabricate release or deployment acceptance");
+assert.ok(docsHtml.includes("npm publication remains a separate gate"), "public docs must preserve the npm publication boundary");
 for (const filename of ["nymrel-agent-0.5.0.tgz", "nymrel-agent-v0.5.0-source.tar.gz", "v0.5.0.json"]) {
   assert.ok(publicLaunchDocuments.includes(`/downloads/${filename}`), `public launch documents omit active artifact ${filename}`);
 }
