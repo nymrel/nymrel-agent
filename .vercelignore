@@ -1,5 +1,6 @@
 /dist/
 /.github/
+/.agent/
 /.playwright-cli/
 /.vercel/
 /.wrangler/

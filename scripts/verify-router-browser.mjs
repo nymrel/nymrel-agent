@@ -173,7 +173,7 @@ export async function verifyRouterWorkerConsumer(consumerRoot, { browser: useBro
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && await realpath(process.argv[1]) === await realpath(fileURLToPath(import.meta.url))) {
   try {
     assert.ok(process.argv.length === 4 || process.argv.length === 5,
       "usage: node scripts/verify-router-browser.mjs --consumer-root DIR [--bundle-only]");

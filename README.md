@@ -106,9 +106,7 @@ nymrel-agent demo
 
 Local routing is the default. `--endpoint` sends the metadata-only payload to a hosted router.
 
-The local `route --format summary` view is an **unreleased source addition** after
-the committed 0.5.0 candidate archives. Build the current reviewed source to try
-it; the existing versioned tarball does not contain this option. It shows the
+The local `route --format summary` view is included in version 0.5.0. It shows the
 selected model, caller catalog cost/latency estimates, requested ceilings,
 eligibility counts, canonical scores and rejection codes, with
 at most eight eligible and eight rejected candidates. A blocked summary exits
@@ -120,7 +118,7 @@ exit `0` for a valid blocked plan. Summary mode is local-only and refuses
 
 `job lifecycle` is local-only and reads JSON files only; it prints the next state envelope to stdout rather than writing state. The state has a canonical SHA-256 integrity hash and checkpoint chain. Those hashes support correlation and tamper detection, not confidentiality or freshness; retain the newest state envelope and keep it private.
 
-## Local graphical workbench — unreleased source example
+## Local graphical workbench
 
 Inspect the same canonical router in a local browser without editing JSON for
 each policy change. From a current reviewed source checkout with the supported
@@ -139,7 +137,7 @@ JSON; edits stay in browser memory. No provider call, account, storage or hosted
 service is involved. Exports may contain your imported catalog: review it before
 sharing. See the [workbench guide](docs/ROUTER_LIBRARY.md#local-graphical-workbench).
 
-This is a source/dev-tool example after the committed 0.5.0 candidate archives.
+This is a source/dev-tool example included in version 0.5.0.
 It requires the source's development tooling and compiled router; a production-
 only package installation is not its runner. No historical download is changed.
 
