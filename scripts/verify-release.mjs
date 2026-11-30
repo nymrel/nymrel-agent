@@ -81,12 +81,25 @@ assert.equal(packageLock.version, packageJson.version);
 assert.equal(packageLock.packages?.[""]?.version, packageJson.version);
 assert.equal(packageJson.dependencies?.["@modelcontextprotocol/server"], "2.4.0");
 assert.equal(packageJson.dependencies?.["@vercel/firewall"], "1.2.6");
-assert.equal(packageJson.dependencies?.hono, "4.13.19");
+// Keep exact manifest/lock pins while permitting reviewed updates within the
+// supported major. These floors retain the last accepted security baseline.
+function assertSupportedPin(name, section, minimum) {
+  const pin = packageJson[section]?.[name];
+  const match = typeof pin === "string" && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(pin);
+  assert.ok(match, `${name} must be an exact stable version`);
+  const version = match.slice(1).map(Number);
+  assert.equal(version[0], minimum[0], `${name} must stay within the supported major`);
+  assert.ok(version[1] > minimum[1] || (version[1] === minimum[1] && version[2] >= minimum[2]), `${name} is below the security floor`);
+  assert.equal(packageLock.packages?.[""]?.[section]?.[name], pin, `${name} manifest and lockfile disagree`);
+  assert.equal(packageLock.packages?.[`node_modules/${name}`]?.version, pin, `${name} installed lock version disagrees`);
+  assert.match(packageLock.packages?.[`node_modules/${name}`]?.integrity ?? "", /^sha512-\S+$/, `${name} lock integrity missing`);
+}
+assertSupportedPin("hono", "dependencies", [4, 13, 19]);
 assert.equal(packageJson.dependencies?.zod, "4.6.7");
 assert.equal(packageJson.devDependencies?.["@types/node"], "24.19.4");
 assert.match(packageJson.devDependencies?.["@types/node"], /^24\./, "Node types must remain within the supported runtime major");
 assert.equal(packageJson.devDependencies?.typescript, "7.0.2");
-assert.equal(packageJson.devDependencies?.wrangler, "4.168.0");
+assertSupportedPin("wrangler", "devDependencies", [4, 168, 0]);
 
 const contracts = read("src/contracts.ts");
 assert.ok(contracts.includes(`PRODUCT_VERSION = "${packageJson.version}"`), "source product version must match package version");
