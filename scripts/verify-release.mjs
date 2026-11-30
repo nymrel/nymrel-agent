@@ -66,7 +66,7 @@ assert.equal(packageJson.engines?.node, ">=22 <25");
 assert.equal(packageJson.packageManager, "npm@11.19.1");
 assert.deepEqual(packageJson.devEngines?.runtime, { name: "node", version: ">=22 <25", onFail: "error" });
 assert.deepEqual(packageJson.devEngines?.packageManager, { name: "npm", version: "11.19.1", onFail: "error" });
-assert.deepEqual(packageJson.allowScripts, { "esbuild@0.28.2": true, "workerd@1.20261123.1": true });
+assert.deepEqual(packageJson.allowScripts, { "esbuild@0.28.2": true, "workerd@1.20261127.1": true });
 assert.equal(read(".node-version").trim(), "24.20.0");
 assert.deepEqual(read(".npmrc").trim().split(/\r?\n/), ["engine-strict=true", "strict-allow-scripts=true", "strict-peer-deps=true"]);
 assert.equal(packageJson.bin?.["nymrel-agent"], "dist/src/bin/nymrel-agent.js");
