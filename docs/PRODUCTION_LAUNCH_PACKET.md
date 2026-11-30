@@ -12,6 +12,9 @@ Source branch: `codex/router-v050-release-prep-20261108` (local candidate only)
 
 ## v0.5.0 local candidate preparation — 2026-11-08
 
+> The source identity and artifact digests in the following preparation record describe a superseded candidate. The release carrier's versioned manifest records the replacement release source and artifact hashes.
+
+
 - Candidate version `0.5.0`; release source: `601e6d129d4fb3f2cd8b983f14809ed9a8cdb400`. This source includes the reviewed router subpath merged in PR #15, the minor feature version, public request/profile/result types, and Node orchestrator/browser module-worker installation guidance. The v1/v2 routing contracts and canonical routing algorithm are unchanged.
 - Package `nymrel-agent-0.5.0.tgz`: 71,031 bytes; SHA-256 `5a79edf4f220ac6baee1328f4c43cc120905163885229679a99c812c3802b34c`.
 - Source `nymrel-agent-v0.5.0-source.tar.gz`: 219,868 bytes; SHA-256 `6ddbf4b1c4bfe7ac0add799439ecff77d4886487a9d1b86d7392068af5ffa7c8`. This is the canonical LF Git archive of the exact source commit; hosted downloads are excluded.
