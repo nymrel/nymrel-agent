@@ -1,9 +1,9 @@
 /** Real browser module-worker acceptance for a separately installed router subpath. */
 import assert from "node:assert/strict";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, realpath, rm } from "node:fs/promises";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -14,8 +14,8 @@ import { runInNewContext } from "node:vm";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export async function verifyRouterWorkerConsumer(consumerRoot, { browser: useBrowser = false } = {}) {
   assert.equal(typeof useBrowser, "boolean");
-  consumerRoot = path.resolve(consumerRoot);
-  const relativeConsumer = path.relative(root, consumerRoot);
+  consumerRoot = await realpath(consumerRoot);
+  const relativeConsumer = path.relative(await realpath(root), consumerRoot);
   assert.ok(relativeConsumer === ".." || relativeConsumer.startsWith(`..${path.sep}`) || path.isAbsolute(relativeConsumer),
     "consumer root must be outside the source checkout");
   const packageRoot = path.join(consumerRoot, "node_modules", "@nymrel", "agent");
@@ -73,8 +73,6 @@ export async function verifyRouterWorkerConsumer(consumerRoot, { browser: useBro
         ["/usr/bin/chromium", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/opt/google/chrome/chrome"];
   const executable = candidates.find(existsSync);
   assert.ok(executable, "Chromium is required; set NYMREL_ROUTER_BROWSER_BIN to an installed executable");
-  const browserVersion = spawnSync(executable, ["--version"], { encoding: "utf8", timeout: 10_000 });
-  assert.equal(browserVersion.status, 0, "browser version probe failed");
   const assets = new Map([
     ["/", ["text/html; charset=utf-8", "<!doctype html><title>Installed router worker</title><script type=module src=/page.mjs></script>"]],
     ["/page.mjs", ["text/javascript; charset=utf-8", `
@@ -146,6 +144,8 @@ export async function verifyRouterWorkerConsumer(consumerRoot, { browser: useBro
       if (message.method === "Network.requestWillBeSent" && /^https?:/u.test(message.params.request.url) &&
           new URL(message.params.request.url).origin !== origin) externalRequests.push(message.params.request.url);
     });
+    const browserVersion = await call("Browser.getVersion", {}, false);
+    assert.ok(browserVersion.product?.trim(), "browser version is missing");
     const target = await call("Target.createTarget", { url: "about:blank" }, false);
     ({ sessionId: session } = await call("Target.attachToTarget", { targetId: target.targetId, flatten: true }, false));
     await call("Runtime.enable"); await call("Page.enable"); await call("Network.enable");
@@ -159,7 +159,7 @@ export async function verifyRouterWorkerConsumer(consumerRoot, { browser: useBro
     assert.equal(result.checks, 3);
     assert.deepEqual(externalRequests, [], "page made a non-loopback request");
     return { ...report, kind: "synthetic-installed-browser-module-worker-acceptance",
-      nativeBrowser: browserVersion.stdout.trim(), browserSandbox: "default; no sandbox-disabling override" };
+      nativeBrowser: browserVersion.product.trim(), browserSandbox: "default; no sandbox-disabling override" };
   } finally {
     socket?.close();
     if (browser && browser.exitCode === null && browser.signalCode === null) {
