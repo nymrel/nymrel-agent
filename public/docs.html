@@ -25,7 +25,7 @@
   <main class="docs shell">
     <aside aria-label="Documentation sections"><p class="eyebrow">DOCUMENTATION</p><a href="#quickstart">Quickstart</a><a href="#contract">Request contract</a><a href="#scoring">Scoring</a><a href="#errors">Errors</a><a href="#downloads">Downloads</a><a href="#library">Library</a><a href="#cli">CLI</a><a href="#mcp">MCP</a><a href="#local-execution">Local execution</a><a href="#security">Security</a><a href="#service">Managed service</a></aside>
     <article class="prose">
-      <p class="status-pill">v0.5 candidate · local-first</p>
+      <p class="status-pill">v0.5 · local-first</p>
       <h1>Route work across the models you already use.</h1>
       <p>Nymrel Agent applies one deterministic routing contract across a public API, a local CLI, and an MCP server. You supply the model catalog and its evidence. Nymrel Agent filters ineligible options, ranks the rest, and explains the decision.</p>
 
@@ -74,7 +74,7 @@
 
       <h2 id="downloads">Versioned downloads</h2>
       <p>The <a href="/downloads/v0.5.0.json">v0.5.0 release manifest</a> records byte sizes, SHA-256 digests, and the source commit for the package and MIT-licensed source archive. Verify downloaded assets against the manifest. npm publication remains a separate gate. The hosted service reports its actual active version and source identity through <a href="/healthz"><code>/healthz</code></a>.</p>
-      <ul><li><a href="/downloads/nymrel-agent-0.5.0.tgz">Package artifact</a></li><li><a href="/downloads/nymrel-agent-v0.5.0-source.tar.gz">Source archive</a></li><li>Pending GitHub release: <code>https://github.com/nymrel/nymrel-agent/releases/tag/v0.5.0</code></li><li><a href="https://github.com/Nymrel/nymrel-agent">Public source repository</a></li></ul>
+      <ul><li><a href="/downloads/nymrel-agent-0.5.0.tgz">Package artifact</a></li><li><a href="/downloads/nymrel-agent-v0.5.0-source.tar.gz">Source archive</a></li><li>GitHub release target: <code>https://github.com/nymrel/nymrel-agent/releases/tag/v0.5.0</code></li><li><a href="https://github.com/Nymrel/nymrel-agent">Public source repository</a></li></ul>
 
       <h2 id="library">Embed the routing library</h2>
       <p>The v0.5.0 package adds <code>@nymrel/agent/router</code>: the existing routing functions and TypeScript contracts in a browser-compatible module graph. Your application supplies model metadata, keeps its own provider SDK and credentials, and retains execution authority. The package still installs its declared dependencies; this is an isolated import path, not a separate zero-dependency distribution.</p>
