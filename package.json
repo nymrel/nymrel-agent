@@ -91,7 +91,7 @@
     "workerd@1.20261127.1": true
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "@vercel/firewall": "1.2.6",
     "hono": "4.13.23",
     "zod": "4.6.7"
