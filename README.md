@@ -1,5 +1,7 @@
 # Nymrel Agent
 
+Built by [Nymrel](https://nymrel.com/?utm_source=github&sourceLabel=nymrel-agent) — **Autonomous Business Operations** (*Autonomous. Governed. Proven.*).
+
 Nymrel Agent is an explainable multi-model router with one deterministic contract across a public API, local CLI, MCP server, and low-custody execution harness.
 
 You supply a model catalog and explicit requirements. Nymrel Agent rejects candidates that violate health, risk, capability, data-boundary, context, modality, cost, or latency constraints; ranks the eligible set under a balanced, quality, cost, or latency objective; and returns the full explanation.
